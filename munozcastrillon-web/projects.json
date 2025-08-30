@@ -1,0 +1,12 @@
+[
+  { "name": "Torre Hamburg", "location": "Medellín", "type": "Residencial", "slug": "torre-hamburg" },
+  { "name": "Astorga UAU7", "location": "Medellín", "type": "Residencial y Comercial", "slug": "astorga" },
+  { "name": "Belvedere", "location": "Bello", "type": "Residencial", "slug": "belvedere" },
+  { "name": "Parque Empresarial Comfamiliar", "location": "Apartadó", "type": "Mixto", "slug": "comfamiliar" },
+  { "name": "Edificio Giramar", "location": "Necoclí", "type": "Mixto", "slug": "giramar" },
+  { "name": "Hotel Bienestar", "location": "Medellín", "type": "Hotel", "slug": "bienestar" },
+  { "name": "Casa Alexandra", "location": "Medellín", "type": "Campestre", "slug": "alexandra" },
+  { "name": "La Puerta de Toledo", "location": "Medellín", "type": "Comercial", "slug": "toledo" },
+  { "name": "Manhattan Campestre", "location": "Bello", "type": "Residencial", "slug": "manhattan" },
+  { "name": "Dakota 4", "location": "Medellín", "type": "Campestre", "slug": "dakota" }
+]

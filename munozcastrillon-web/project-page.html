@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title id="project-title">Proyecto - Arquitectura Muñoz Castrillón</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Helvetica+Neue&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        <img src="assets/images/logo-munozcastrillon.png" alt="Arquitectura Muñoz Castrillón" />
+      </div>
+      <nav class="nav">
+        <a href="index.html">Inicio</a>
+        <a href="index.html#proyectos">Proyectos</a>
+        <a href="index.html#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="project-detail">
+    <div class="container">
+      <h1 id="detail-title">Cargando proyecto...</h1>
+      <p id="detail-info">Ubicación · Tipo</p>
+      <img id="main-image" src="assets/images/loading.jpg" alt="Imagen principal" />
+
+      <h2>Galería</h2>
+      <div class="gallery" id="gallery-container">
+      </div>
+    </div>
+  </section>
+
+  <!-- WhatsApp Button -->
+  <a href="https://wa.me/573122971425" target="_blank" class="whatsapp-float">
+    <img src="assets/images/whatsapp-logo.png" alt="WhatsApp" style="width: 40px; height: 40px;" />
+  </a>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const projectName = urlParams.get('name');
+
+    if (!projectName) {
+      document.getElementById('detail-title').textContent = "Proyecto no encontrado";
+    } else {
+      fetch('projects.json')
+        .then(res => res.json())
+        .then(projects => {
+          const project = projects.find(p => p.slug === projectName);
+          if (project) {
+            document.getElementById('project-title').textContent = project.name;
+            document.getElementById('detail-title').textContent = project.name;
+            document.getElementById('detail-info').textContent = `${project.location} · ${project.type}`;
+            document.getElementById('main-image').src = `proyectos/${project.slug}/main.jpg`;
+
+            const gallery = document.getElementById('gallery-container');
+            for (let i = 1; i <= 6; i++) {
+              const img = new Image();
+              img.src = `proyectos/${project.slug}/${i}.jpg`;
+              img.onload = () => gallery.appendChild(img.cloneNode());
+            }
+          } else {
+            document.getElementById('detail-title').textContent = "Proyecto no encontrado";
+          }
+        });
+    }
+  </script>
+</body>
+</html>

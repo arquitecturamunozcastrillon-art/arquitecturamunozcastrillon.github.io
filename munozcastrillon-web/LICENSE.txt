@@ -1,0 +1,12 @@
+MIT License
+
+Copyright (c) 2025 Arquitectura Muñoz Castrillón
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this website and associated documentation, to deal in the site for
+personal and professional use, without restriction.
+
+This includes the right to use, copy, modify, and display the content for
+promotional purposes, as long as the original source is credited.
+
+The site is provided "as is", without warranty of any kind.
